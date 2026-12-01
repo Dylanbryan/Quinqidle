@@ -568,7 +568,14 @@ function loadPrefs(){try{var r=localStorage.getItem(PK);if(r){var p=JSON.parse(r
 function savePrefs(){try{localStorage.setItem(PK,JSON.stringify(PREF))}catch(e){}}
 function applyPrefs(){var m=UILANGS.filter(function(l){return l[0]===PREF.lang})[0]||UILANGS[0];UL=m[0];LT=m[2];var d=document.documentElement;if(!d)return;d.lang=LT;d.dir=m[3]?'rtl':'ltr';if(PREF.theme)d.setAttribute('data-theme',PREF.theme);else d.removeAttribute('data-theme')}
 function curTheme(){return PREF.theme||((window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light')}
-function setLang(c){PREF.lang=c;savePrefs();applyPrefs();XQ={};render()}
+function setLang(c){PREF.lang=c;savePrefs();applyPrefs();render();langLoad(render)}
+var LANGST={},LANG_V='1';
+function langLoad(done){var L=UL;
+ if(isEn()||LANGST[L]==='ok'||LANGST[L]==='bad'||LANGST[L]==='wait')return;
+ LANGST[L]='wait';
+ fetch('lang/'+L+'.json?v='+LANG_V).then(function(r){if(r.status===404)LANGST[L]='bad';if(!r.ok)throw 0;return r.json()})
+ .then(function(d){if(!d||typeof d!=='object'||Array.isArray(d))throw 0;TC[L]=d;LANGST[L]='ok';if(L===UL)done()})
+ .catch(function(){if(LANGST[L]==='wait')LANGST[L]=''})}
 function setTheme(m){PREF.theme=m;savePrefs();applyPrefs();render()}
 function prefsBar(){var ct=curTheme();return '<div class="card"><h2>'+tx('language')+'</h2><select id="lg" data-no-tr aria-label="'+tx('language')+'" onchange="setLang(this.value)">'+UILANGS.map(function(l){return '<option value="'+l[0]+'"'+(l[0]===PREF.lang||(PREF.lang===l[0])?' selected':'')+'>'+l[1]+'</option>'}).join('')+'</select><h2 style="margin-top:14px">'+tx('theme')+'</h2><div class="seg" role="group" aria-label="'+tx('theme')+'" style="display:inline-flex">'+['light','dark'].map(function(m){return '<button class="'+(ct===m?'on':'')+'" aria-pressed="'+(ct===m)+'" onclick="setTheme(\''+m+'\')">'+tx(m)+'</button>'}).join('')+'</div></div>'}
 loadPrefs();applyPrefs();
