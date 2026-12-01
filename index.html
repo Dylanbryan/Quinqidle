@@ -591,7 +591,7 @@ xTextNodes().forEach(function(n){var p=n.parentNode;if(!p||skipTags[p.nodeName]|
 xAttrEls().forEach(function(el){if(el.closest&&el.closest('[data-no-tr]'))return;var d=XA.get(el)||{};['placeholder','aria-label','title','alt'].forEach(function(a){var v=el.getAttribute(a);if(!v||d[a])return;var r=xs(v.trim(),P,KN,miss);if(r!==null){d[a]=1;el.setAttribute(a,r)}});XA.set(el,d)});
 var ks=Object.keys(miss);if(ks.length)xq(ks)}
 function xst(on){var e=document.querySelector('#xs');if(e){e.textContent=on?'Translating…':'';e.className=on?'show':''}}
-function xq(keys){keys.forEach(function(k){XQ[k]=1});if(!xbusy&&!SMPOFF)xgo()}
+var XMISS={};function xq(keys){keys.forEach(function(k){XMISS[k]=1})}
 function pj(t){try{var a=t.indexOf('['),b=t.lastIndexOf(']');return JSON.parse(t.slice(a,b+1))}catch(e){return null}}
 function xgo(){var L=UL,ks=Object.keys(XQ).slice(0,XB),again=true;if(!ks.length||SMPOFF||isEn()){xbusy=false;xst(false);return}xbusy=true;xst(true);
 var name=(UILANGS.filter(function(l){return l[0]===L})[0]||[])[1]||L;
