@@ -1126,6 +1126,7 @@ AUTH=aload();S=load();
   if(x&&x.uid&&x.email){enter({id:x.uid,email:x.email,name:x.name||x.email.split('@')[0],role:x.role||'client'});sbToken().catch(function(){});if(x.aal!=='aal2')mfaGuard();return}
   render();jobsLoad();return}
  var u=AUTH.session&&AUTH.users.filter(function(x){return x.id===AUTH.session})[0];if(u)enter(u);else render()})();
+ langLoad(softRender); 
 
 </script>
 </body>
