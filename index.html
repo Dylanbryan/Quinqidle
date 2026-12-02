@@ -886,7 +886,7 @@ function showPrivacy(){if(ME&&termsState!=='ok'){tview='privacy';render();scroll
 var loAsk=false;
 function nameOk(n){return String(n||'').trim().split(/\s+/).filter(function(w){return /\p{L}/u.test(w)}).length>=2}   /* at least two names, e.g. first and last */
 function askLogout(){if(!subCfgOk()){logout();return}loAsk=true;render();scrollTo(0,document.body.scrollHeight)}
-function logoutCard(){return '<div class="card"><h2>Log out</h2><p class="note" style="margin:4px 0 12px">Choose how you want to log out.</p><button class="btn" style="width:100%;margin-bottom:8px" onclick="logout(\'local\')">Log out of this device</button><button class="btn ghost" style="width:100%;margin-bottom:8px" onclick="logout(\'global\')">Log out of all devices</button><button class="link" style="margin:0" onclick="loAsk=false;render()">Cancel</button><p class="note">Logging out of all devices signs you out everywhere you are logged in. A device that is switched off or offline may stay signed in for up to an hour.</p></div>'}
+function logoutCard(){return '<div class="card"><h2>Log out</h2><p class="note" style="margin:4px 0 12px">Log out of this device?</p><button class="btn" style="width:100%;margin-bottom:8px" onclick="logout(\'local\')">Log out</button><button class="link" style="margin:0" onclick="loAsk=false;render()">Cancel</button></div>'}
 /* tells Supabase to end this session (scope local) or every session of this account (scope global); never re-saves the session locally */
 function logoutRemote(x,scope){var q='/auth/v1/logout?scope='+(scope==='global'?'global':'local'),go=function(t){return sbReqRaw('POST',q,{},t)};
  if(x.expires_at>Date.now()/1000+10)return go(x.access_token).catch(function(){});
