@@ -606,7 +606,7 @@ function restoreK(t,nums){var bad=false,o=t.replace(/\{(\d+)\}/g,function(m,i){v
 function protSet(){var out={},skip={cat:1,status:1,id:1,from:1,kind:1,role:1,avail:1,t:1,uc:1,uf:1,price:1};
 function col(o){if(typeof o==='string'){if(o.trim().length>1)out[o.trim()]=1;return}if(!o||typeof o!=='object')return;Object.keys(o).forEach(function(k){if(!skip[k])col(o[k])})}
 col(S&&S.jobs);col(S&&S.chats);col(S&&S.profiles);col(S&&S.names);col(PROFILES);col(SAMPLE);if(ME){out[ME.name]=1;out[ME.email]=1}if(pend){out[pend.name||'']=1}return out}
-function xs(tr,P,KN,miss){if(tr.length<2||!/[A-Za-z]/.test(tr)||tr.indexOf('@')>=0||KN[tr]||P[tr])return null;for(var k in P){if(k.length>=4&&tr.indexOf(k)>=0)return null}
+function xs(tr,P,KN,miss){if(tr.length<2||!/[A-Za-z]/.test(tr)||tr.indexOf('@')>=0||KN[tr])return null;
 var q=normK(tr),c=TC[UL]&&TC[UL][q.k];if(c)return restoreK(c,q.nums);if(!xfail[UL+'|'+q.k])miss[q.k]=1;return null}
 function xTextNodes(){var out=[],w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,null),n;while(n=w.nextNode())out.push(n);return out}
 function xAttrEls(){return Array.prototype.slice.call(document.querySelectorAll('[placeholder],[aria-label],[title],[alt]'))}
