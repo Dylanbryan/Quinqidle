@@ -194,6 +194,13 @@ body.chat::before{background:var(--sf)}
 .cta{text-align:center;background:var(--sf);border:1px solid var(--line);border-radius:24px;padding:28px 16px;margin:30px 0 12px}
 .foot{text-align:center;margin:16px 0}
 @media (max-width:420px){.brand{font-size:18px;gap:6px}.hr .seg button{font-size:12px;padding:6px 8px}header{padding:10px 12px;gap:8px}}
+#ld{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;height:3px;z-index:40;pointer-events:none;opacity:0;transition:opacity .15s;background:linear-gradient(90deg,transparent,var(--ac),transparent) -40% 0/40% 100% no-repeat;animation:ldm 1s linear infinite}
+#ld.on{opacity:1}
+@keyframes ldm{to{background-position:140% 0}}
+@keyframes spin{to{transform:rotate(360deg)}}
+button.btn.wait{opacity:.75;pointer-events:none}
+button.btn.wait::after{content:"";display:inline-block;width:14px;height:14px;margin-inline-start:8px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:spin .7s linear infinite;vertical-align:-2px}
+@media (prefers-reduced-motion:reduce){#ld,button.btn.wait::after{animation-duration:2.5s}}
 </style>
 </head>
 <body>
