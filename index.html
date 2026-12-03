@@ -478,7 +478,14 @@ function sbSave(v){try{if(v)localStorage.setItem(SBKEY,JSON.stringify(v));else l
 function sbStore(b,email){var u=b.user||{},m=u.user_metadata||{},o=sbSess()||{},same=o.uid&&u.id&&o.uid===u.id;
  sbSave({email:email,uid:u.id||o.uid,name:m.name||o.name,role:same?(o.role||m.role||'client'):(u.id?(m.role||'client'):(o.role||'client')),aal:jwtAal(b.access_token),access_token:b.access_token,refresh_token:b.refresh_token,expires_at:Math.floor(Date.now()/1000)+(b.expires_in||3600)})}
 function sbReqRaw(method,path,body,tok,extra){var h={'Content-Type':'application/json',apikey:SUBCFG.SUPABASE_ANON_KEY};h.Authorization='Bearer '+(tok||SUBCFG.SUPABASE_ANON_KEY);if(extra)for(var k in extra)h[k]=extra[k];var o={method:method,headers:h};if(body&&method!=='GET')o.body=JSON.stringify(body);
- return fetch(SUBCFG.SUPABASE_URL.replace(/\/$/,'')+path,o).then(function(r){return r.json().catch(function(){return {}}).then(function(j){return {ok:r.ok,status:r.status,body:j}})})}
+ var LDN=0,LDB=null,LDT=0;
+document.addEventListener('click',function(e){LDB=(e.target.closest&&e.target.closest('button.btn'))||null;LDT=Date.now()},true);
+function ldOn(){LDN++;$('#ld').className='on';if(LDB&&Date.now()-LDT<400&&document.body.contains(LDB)){LDB.classList.add('wait');LDB.setAttribute('aria-busy','true')}}
+function ldOff(){LDN=Math.max(0,LDN-1);if(LDN)return;$('#ld').className='';document.querySelectorAll('button.wait').forEach(function(b){b.classList.remove('wait');b.removeAttribute('aria-busy')});LDB=null}
+var _sbRaw=sbReqRaw;
+sbReqRaw=function(){var show=Date.now()-LDT<15000;if(show)ldOn();
+ return _sbRaw.apply(this,arguments).then(function(r){if(show)ldOff();return r},function(e){if(show)ldOff();throw e})};
+   return fetch(SUBCFG.SUPABASE_URL.replace(/\/$/,'')+path,o).then(function(r){return r.json().catch(function(){return {}}).then(function(j){return {ok:r.ok,status:r.status,body:j}})})}
 function sbPost(path,body,tok){return sbReq('POST',path,body,tok)}
 function sbToken(){var x=sbSess();if(!x)return Promise.resolve(null);if(ME&&x.email!==subEmail())return Promise.resolve(null);
  if(x.expires_at>Date.now()/1000+60)return Promise.resolve(x.access_token);
